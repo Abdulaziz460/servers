@@ -41,3 +41,15 @@ testpaths = ["tests"]
 python_files = "test_*.py"
 python_classes = "Test*"
 python_functions = "test_*"
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2024.8.30",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "pyjwt==2.13.0",
+]
+
+[tool.uv.sources]
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2024.8.30/acde2539-aff8-4ad0-963f-b559a8d7e6ee/279653dc-6830-45d0-9e0c-c48a5efdb524/certifi-2024.8.30-py3-none-any.whl" }
+pyjwt = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/6d732f8e-5058-4b4e-af28-118561d1a948/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }

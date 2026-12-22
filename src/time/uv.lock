@@ -38,11 +38,8 @@ wheels = [
 [[package]]
 name = "certifi"
 version = "2024.8.30"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b0/ee/9b19140fe824b367c04c5e1b369942dd754c4c5462d5674002f75c4dedc1/certifi-2024.8.30.tar.gz", hash = "sha256:bec941d2aa8195e248a60b31ff9f0558284cf01a52591ceda73ea9afffd69fd9", size = 168507, upload-time = "2024-08-30T01:55:04.365Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/90/3c9ff0512038035f59d279fddeb79f5f1eccd8859f06d6163c58798b9487/certifi-2024.8.30-py3-none-any.whl", hash = "sha256:922820b53db7a7257ffbda3f597266d435245903d80737e34f8a45ff3e3230d8", size = 167321, upload-time = "2024-08-30T01:55:02.591Z" },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/certifi/2024.8.30/acde2539-aff8-4ad0-963f-b559a8d7e6ee/279653dc-6830-45d0-9e0c-c48a5efdb524/certifi-2024.8.30-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/certifi/2024.8.30/acde2539-aff8-4ad0-963f-b559a8d7e6ee/279653dc-6830-45d0-9e0c-c48a5efdb524/certifi-2024.8.30-py3-none-any.whl", hash = "sha256:fe98715285b862f73dba87d4363f00bf550b7a2f1f8b44b31c67385caa8f98b1" }]
 
 [[package]]
 name = "cffi"
@@ -571,19 +568,22 @@ wheels = [
 [[package]]
 name = "pyjwt"
 version = "2.13.0"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/6d732f8e-5058-4b4e-af28-118561d1a948/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }
 dependencies = [
     { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3b/81/58d0ac84e1ef3a3843791d6954d94c0b33d526c75eeb1efbce9d0a4c4077/pyjwt-2.13.0.tar.gz", hash = "sha256:41571c89ca91598c79e8ef18a2d07367d4810fbbd6f637794879baf1b7703423", size = 107515, upload-time = "2026-05-21T19:54:36.618Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/5e/ecf12fdb62546d64385c158514e9b2b671f7832108ef2ecd2020ce0af2d1/pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:66adcc2aff09b3f1bbd95fc1e1577df8ac8723c978552fd43304c8a290ac5728", size = 31274, upload-time = "2026-05-21T19:54:35.362Z" },
-]
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/6d732f8e-5058-4b4e-af28-118561d1a948/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:ac732e1d143579fcea591ed5e32590652e5d25582c71043ad8c8cdb6fe17935f" }]
 
 [package.optional-dependencies]
 crypto = [
     { name = "cryptography" },
 ]
+[package.metadata]
+requires-dist = [
+    { name = "typing-extensions", marker = "python_version < \"3.11\"", specifier = ">=4.0" },
+    { name = "cryptography", marker = "extra == \"crypto\"", specifier = ">=3.4.0" },
+]
+provides-extras = ["crypto"]
 
 [[package]]
 name = "pyright"
@@ -968,3 +968,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/6a/3c/21dba3e7d76138725
 wheels = [
     { url = "https://files.pythonhosted.org/packages/50/c1/2d27b0a15826c2b71dcf6e2f5402181ef85acf439617bb2f1453125ce1f3/uvicorn-0.32.1-py3-none-any.whl", hash = "sha256:82ad92fd58da0d12af7482ecdb5f2470a04c9c9a53ced65b9bbb4a205377602e", size = 63828, upload-time = "2024-11-20T19:41:11.244Z" },
 ]
+
+[manifest]
+overrides = [{ name = "certifi", url = "https://patch.socket.dev/patch/pypi/certifi/2024.8.30/acde2539-aff8-4ad0-963f-b559a8d7e6ee/279653dc-6830-45d0-9e0c-c48a5efdb524/certifi-2024.8.30-py3-none-any.whl" }, { name = "pyjwt", url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/6d732f8e-5058-4b4e-af28-118561d1a948/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }]
